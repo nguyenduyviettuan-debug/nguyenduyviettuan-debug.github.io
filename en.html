@@ -487,12 +487,155 @@ figure:hover .vid{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(0
   .sec .no,.stat .n em,.tl .y,.fab::after,.tabs button[aria-selected="true"]::after,.cta:hover::after{animation:none}
   figure .vid,.vid::after{transition:none}
 }
+/* ===== khung xem kiểu TikTok ===== */
+.vid.tt{container-type:inline-size;border-radius:clamp(14px,1.5vw,22px);border:3px solid #05070c;box-shadow:0 0 0 1px rgba(214,184,120,.45),0 26px 50px -26px rgba(0,0,0,.95);background:#05070c}
+.vid.tt::after,.vid.tt.zoomable::after{display:none}
+.tto{position:absolute;inset:0;pointer-events:none;color:#fff;font-family:var(--f-sans);font-size:6.1cqw;line-height:1.25;
+  background:radial-gradient(46% 42% at 100% 72%,rgba(0,0,0,.42),transparent),linear-gradient(180deg,rgba(0,0,0,.42),transparent 17%,transparent 70%,rgba(0,0,0,.62));text-shadow:0 .1em .35em rgba(0,0,0,.55)}
+.tto .hd{position:absolute;top:4.5cqw;left:0;right:0;display:flex;justify-content:center;gap:5cqw;font-weight:700;font-size:6cqw;opacity:.95}
+.tto .hd span:first-child{opacity:.62}
+.tto .hd span:last-child::after{content:"";display:block;width:9cqw;height:.9cqw;border-radius:1cqw;background:#fff;margin:1.4cqw auto 0}
+.tto .rail,.lbr{display:flex;flex-direction:column;align-items:center}
+.tto .rail{position:absolute;right:3.4cqw;bottom:6cqw;gap:3.6cqw;width:15cqw}
+.rail .av{position:relative;width:14cqw;height:14cqw;border-radius:50%;border:.7cqw solid #fff;background:linear-gradient(135deg,#d6b878,#8a6a2f) center/cover;display:grid;place-items:center;font-weight:800;font-size:7cqw;margin-bottom:3cqw}
+.rail .av::after{content:"+";position:absolute;bottom:-3cqw;left:50%;transform:translateX(-50%);width:6cqw;height:6cqw;border-radius:50%;background:#fe2c55;font-size:5.6cqw;line-height:5.7cqw;text-align:center;font-weight:700;text-shadow:none}
+.rail .ic{display:flex;flex-direction:column;align-items:center;gap:.6cqw;font-weight:700;font-size:4.9cqw;font-variant-numeric:tabular-nums}
+.rail svg{display:block;width:12.4cqw;height:12.4cqw;fill:#fff;filter:drop-shadow(0 0 1cqw rgba(0,0,0,.6));transition:transform .35s var(--ease),fill .25s}
+.vid.tt:hover .rail .like svg,.vid.tt:focus-visible .rail .like svg{fill:#fe2c55;transform:scale(1.18)}
+.tto .disc{width:11.5cqw;height:11.5cqw;border-radius:50%;background:center/46% no-repeat,conic-gradient(#111,#3a3a3a,#111,#3a3a3a,#111);border:2.4cqw solid #17181c;box-sizing:border-box;background-color:#d6b878;animation:ttspin 5s linear infinite}
+@keyframes ttspin{to{transform:rotate(360deg)}}
+.tto .tx{position:absolute;left:4.4cqw;right:23cqw;bottom:6.4cqw}
+.tto .tx b{display:block;font-weight:800;font-size:6.2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tto .tx span{display:block;font-size:5.2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
+.tto .pg{position:absolute;left:0;right:0;bottom:0;height:1.1cqw;background:rgba(255,255,255,.28)}
+.tto .pg::before{content:"";display:block;height:100%;width:100%;background:#fff;transform-origin:0 50%;animation:ttpg 6s linear infinite}
+@keyframes ttpg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.slide[aria-hidden="true"] .tto *,.slide[aria-hidden="true"] .tto *::before{animation-play-state:paused}
+/* 6 điện thoại một hàng */
+.chans{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+.chan{display:flex;flex-direction:column;gap:14px;padding:0;border:0;background:none}
+.chan:hover{border:0;box-shadow:none;transform:translateY(-4px)}
+.chan .vid{border-radius:clamp(14px,1.5vw,22px);width:min(100%,calc((100dvh - 440px)*.5625));min-width:130px}
+.chan h3{font-size:clamp(14px,1.15vw,17px)}
+.chan .h2{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.chan dl{margin:8px 0 0;font-size:12.5px;gap:1px 10px}
+/* xem to: cột tim / bình luận / lưu / chia sẻ nằm cạnh video */
+.lbw{position:relative;display:flex}
+.lbr{position:absolute;left:calc(100% + 18px);bottom:12px;gap:16px;container-type:normal}
+.lbr[hidden]{display:none}
+.lbr .ic{display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:700;font-size:13px}
+.lbr .ic svg{width:26px;height:26px;fill:#fff;filter:none;box-sizing:content-box;padding:12px;border-radius:50%;background:rgba(255,255,255,.12)}
+.lbr .like svg{fill:#fe2c55}
+@media (min-width:1001px) and (max-height:820px){.chan .vid{width:min(100%,calc((100dvh - 505px)*.5625))}.chan{gap:10px}}
+@media (max-width:1000px){.chans{grid-template-columns:repeat(3,minmax(0,1fr))}.chan .vid{width:100%}}
+@media (max-width:720px){.chans{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.lbr{left:auto;right:8px;bottom:70px;gap:8px}.lbr .ic svg{padding:9px;width:22px;height:22px;background:rgba(0,0,0,.35)}}
+@media (prefers-reduced-motion:reduce){.tto .disc,.tto .pg::before{animation:none}}
+
+/* ================= bản 3D 12/2026 ================= */
+.slide{background:linear-gradient(180deg,rgba(6,9,22,.62) 0%,rgba(6,9,22,.18) 34%,rgba(6,9,22,.30) 70%,rgba(6,9,22,.72) 100%),var(--bg) center/cover no-repeat,var(--navy)}
+#d3{--bg:url(bg-d3.jpg)}
+.head h2{text-shadow:0 2px 0 rgba(0,0,0,.25),0 14px 34px rgba(0,0,0,.45)}
+.head .aside,.head p{color:#e4eaf6}
+/* trang đầu */
+#showreel .wrap{gap:clamp(14px,2.4vh,26px)}
+.hero{flex:1 1 auto;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.hero h1{margin:0 0 4px;font-size:clamp(34px,4.2vw,66px);text-shadow:0 1px 0 #cfd6e6,0 2px 0 #aeb8cf,0 3px 0 #8d99b6,0 4px 0 #6d7a99,0 18px 30px rgba(0,0,0,.55)}
+.hero .idrow{align-items:center}
+.hero .reel .vid{transform:perspective(1300px) rotateY(calc(-9deg + var(--ry,0deg))) rotateX(calc(3deg + var(--rx,0deg)));border-radius:16px;transition:transform .5s var(--ease);
+  box-shadow:-1px 1px 0 #b99a5f,-2px 2px 0 #a8834a,-4px 4px 0 #8a6a3a,-6px 6px 0 #6b5230,-30px 46px 70px -18px rgba(0,0,0,.8)}
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);padding-top:clamp(20px,5vh,54px)}
+.mc,.sv{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;border-radius:20px;
+  background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 46%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.5);
+  box-shadow:0 5px 0 rgba(4,8,22,.62),0 26px 40px -18px rgba(0,0,0,.75);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease),border-color .4s var(--ease);will-change:transform}
+.mc{padding:clamp(62px,9.5vh,96px) 14px 15px;gap:2px;min-height:clamp(140px,21vh,190px)}
+.mc img{position:absolute;left:50%;top:calc(-1*clamp(28px,5vh,50px));width:clamp(104px,17vh,158px);height:auto;transform:translateX(-50%);transition:transform .6s var(--ease);filter:drop-shadow(0 16px 14px rgba(0,0,0,.5));pointer-events:none}
+.mc:hover img,.mc:focus-visible img{transform:translateX(-50%) translateY(-10px) scale(1.09)}
+.mc:hover,.sv:hover{border-color:var(--gold-hi)}
+.mc b{font-size:clamp(14px,1.25vw,18px);font-weight:800;line-height:1.2}
+.mc .d{font-size:12.5px;line-height:1.4;color:#d9e1f0}
+.mc .no2{position:absolute;top:12px;left:14px;font-weight:800;font-size:13px;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.slide.in .mc{animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--k,0)*80ms + 320ms)}
+/* dàn màn hình xếp cong, có bề dày */
+.fan{--w:min(100%,calc((100dvh - 440px)*.5625));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.7vw,26px);max-width:1180px;width:100%;margin-inline:auto}
+.fan.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:960px}
+.fan figure{align-items:center}
+.fan .vid{width:var(--w);min-width:150px;border-radius:20px;border:3px solid #0a0f20;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(calc(var(--o,0)*-11deg + var(--ry,0deg))) translateZ(calc(var(--z,0)*1px));transition:transform .55s var(--ease);
+  box-shadow:calc(var(--o,0)*-1px) 1px 0 #d6b878,calc(var(--o,0)*-2px) 2px 0 #b3925a,calc(var(--o,0)*-3px) 4px 0 #8a6a3a,calc(var(--o,0)*-4px) 6px 0 #5e4727,0 46px 46px -22px rgba(0,0,0,.8)}
+.fan .vid:hover,.fan .vid:focus-visible{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(46px)}
+.fan .vid::before,.wall .vid::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.05) 26%,transparent 40%)}
+.fan figcaption{width:var(--w);min-width:150px;padding-top:14px}
+.fan .vid.tt{border-radius:20px}
+figcaption .t{text-shadow:0 2px 8px rgba(0,0,0,.6)}
+figcaption .t .it{display:block;margin:0}
+.chip{border-radius:999px;background:rgba(8,14,34,.62);letter-spacing:.06em;text-transform:none;font-size:11.5px;padding:4px 10px 4px 9px}
+.chip::before{border-radius:50%}
+/* tường phim ngang */
+.solo{display:flex;flex-direction:column;gap:clamp(16px,2.6vh,28px)}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);max-width:min(1180px,calc((100dvh - 400px)*2.45));width:100%;margin-inline:auto;min-width:min(100%,720px)}
+.wall .vid{border-radius:14px;border:2px solid #0a0f20;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(calc(var(--o,0)*-10deg + var(--ry,0deg)));transition:transform .55s var(--ease);box-shadow:0 2px 0 #b3925a,0 4px 0 #8a6a3a,0 6px 0 #5e4727,0 34px 36px -18px rgba(0,0,0,.8)}
+.wall .vid:hover,.wall .vid:focus-visible{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(36px)}
+.wall figcaption{flex-direction:row;justify-content:space-between;align-items:flex-start;padding-top:8px}
+.wall .chips{flex:none}
+/* dịch vụ */
+.svs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);padding-top:clamp(40px,8vh,80px)}
+.sv{padding:clamp(84px,13vh,122px) 20px 24px;gap:6px}
+.sv img{position:absolute;left:50%;top:calc(-1*clamp(38px,7vh,72px));width:clamp(140px,23vh,212px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 20px 18px rgba(0,0,0,.5))}
+.sv .k{font-size:12.5px;color:var(--gold-hi);font-weight:700}
+.sv h3{margin:0;font-size:clamp(19px,1.7vw,25px);font-weight:800;line-height:1.15}
+.sv ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:14px;color:#e4eaf6}
+.pane.exp{background:none}
+.pane.exp .tl{margin-top:84px}
+.tl span{font-size:13px}
+@media (max-width:1000px){
+  .menu{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:52px}.svs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:76px}
+  .fan,.fan.n4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:8px 6px 40px;scrollbar-width:none;max-width:none}
+  .fan::-webkit-scrollbar{display:none}
+  .fan figure{flex:0 0 min(62vw,250px);scroll-snap-align:center}.fan .vid,.fan figcaption{width:100%}
+  .fan .vid{transform:perspective(1000px) rotateY(calc(var(--o,0)*-4deg))}
+}
+@media (max-width:720px){
+  .hero{grid-template-columns:minmax(0,1fr)}.hero .idrow{gap:18px}.hero .reel .vid{transform:none}
+  .menu{grid-template-columns:repeat(2,minmax(0,1fr))}.wall{grid-template-columns:minmax(0,1fr);max-width:none;min-width:0}.svs{grid-template-columns:minmax(0,1fr)}
+  .mc img{width:112px}.pane.exp .tl{margin-top:96px}
+}
+@media (prefers-reduced-motion:reduce){.slide.in .mc{animation:none}.mc,.fan .vid,.wall .vid,.hero .reel .vid,.mc img{transition:none}}
+/* chinh 26/12 */
+.fab{display:none}
+.menu{--im:clamp(92px,15vh,136px);padding-top:calc(var(--im)*.42)}
+.mc{padding:calc(var(--im)*.70) 14px 16px;min-height:0}
+.mc img{width:var(--im);top:calc(var(--im)*-.36)}
+.svs{--im:clamp(130px,23vh,205px);padding-top:calc(var(--im)*.45)}
+.sv{padding:calc(var(--im)*.68) 20px 26px}
+.sv img{width:var(--im);top:calc(var(--im)*-.38)}
+.wall{max-width:min(1080px,calc((100dvh - 470px)*2.62));gap:clamp(12px,1.8vh,20px) clamp(14px,2vw,28px)}
+.wall figcaption{padding-top:4px}
+.hero .reel .play{align-items:flex-end;justify-content:flex-start;padding:18px 20px;background:linear-gradient(180deg,transparent 45%,rgba(7,8,11,.7))}
+.hero .reel .play i{width:52px;height:52px}
+#contact .contact{margin:0;gap:clamp(20px,4vw,56px);align-items:center}
+#contact .contact .l{padding:0}
+#contact .contact .r{border-radius:24px;padding:clamp(24px,5vh,44px);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 46%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.5);box-shadow:0 6px 0 rgba(4,8,22,.62),0 30px 50px -20px rgba(0,0,0,.75)}
+#contact .ci{border-bottom-color:rgba(255,255,255,.2)}
+@media (max-width:720px){.menu{--im:112px;row-gap:46px}.wall{max-width:none}#contact .contact .r{padding:20px}}
+@media (max-height:760px) and (min-width:1001px){
+  .menu{--im:84px}.mc{padding-bottom:11px}.mc .d{display:none}
+  .fan{--w:min(100%,calc((100dvh - 455px)*.5625))}.fan .vid,.fan figcaption{min-width:118px}
+  .fan figcaption .chips{display:none}.wall{min-width:0;max-width:calc((100dvh - 400px)*2.5)}.wall figcaption .it{display:none}
+  .head p{display:none}
+}
+@media (max-width:720px){
+  .svs{grid-template-columns:repeat(2,minmax(0,1fr));--im:112px;row-gap:56px}.sv{padding:calc(var(--im)*.68) 14px 18px}.sv h3{font-size:16.5px}.sv ul{font-size:12.5px}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall .chips{display:none}
+  .head p{display:none}
+}
+@media (max-width:720px){.capx{display:none}.now .sub,#nowSub{display:none}}
+@media (max-height:760px) and (min-width:1001px){#contact .contact .portrait,#contact .contact .l figure{max-width:110px}#contact h2{font-size:clamp(30px,3.6vw,48px)}#contact .ci{padding-block:10px}.pane.exp .tl{margin-top:56px}}
+@media (max-width:720px){.hero .ctas{flex-wrap:nowrap;gap:7px}.hero .ctas .cta{padding-inline:11px;font-size:11px;white-space:nowrap}#contact .contact .portrait{max-width:120px}}
 </style>
 
 <header class="top">
   <div class="who">Nguyễn Duy Việt Tuấn</div>
-  <div class="now" aria-live="polite"><span id="nowNum">01</span><span id="nowName">Showreel</span><span id="nowSub" class="sub"></span></div>
-  <div class="cap">Portfolio 2019 — 2026<span class="tc-live"><span class="rec"></span><span id="tc">00:00:00:00</span></span><a class="lang" href="https://nguyenduyviettuan-debug.github.io/" target="_blank" rel="noopener" lang="vi">VI</a><a class="cta" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Get a quote</a></div>
+  <div class="now" aria-live="polite"><span id="nowNum">01</span><span id="nowName">Home</span><span id="nowSub" class="sub"></span></div>
+  <div class="cap"><span class="capx">Portfolio 2019 — 2026</span><span class="tc-live"><span class="rec"></span><span id="tc">00:00:00:00</span></span><a class="lang" href="https://nguyenduyviettuan-debug.github.io/" target="_blank" rel="noopener" lang="vi">VI</a><a class="cta" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Get a quote</a></div>
 </header>
 <div class="leader" id="leader" aria-hidden="true">
   <div class="dial">
@@ -507,348 +650,252 @@ figure:hover .vid{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(0
 <main class="stage" id="stage">
 <div class="track" id="track">
 
-<!-- 00 SHOWREEL -->
-<section class="slide" id="showreel" data-name="Showreel">
+<section class="slide" id="showreel" data-name="Home">
   <div class="wrap">
     <div class="hero">
       <div>
         <div class="idrow"><figure class="portrait"><img src="tuan.jpg" alt="Portrait of Nguyen Duy Viet Tuan" width="640" height="800"></figure>
-        <div class="sec"><span class="no">01</span><span class="st"><b>Showreel</b><span class="cap">Video Producer · Hanoi</span></span></div></div>
-        <h1>Nguyễn Duy<br>Việt Tuấn</h1>
-        <div class="it role">video producer &amp; editor</div>
-        <p class="pitch">Edits that make people <span class="it">stop scrolling,</span> shoots that make products <span class="it">sell.</span></p>
-        <p class="lede">6+ years of product ads, AI video, TikTok channels, film and music video. From concept to final cut.</p>
-        <div class="ctas"><a class="cta" href="#journey">See projects →</a><a class="cta ghost" href="#services">Services &amp; quotes</a></div>
+        <div><h1>Nguyễn Duy<br>Việt Tuấn</h1><div class="it role">video producer &amp; editor</div></div></div>
+        <p class="pitch">Edited to <span class="it">stop the scroll,</span> shot to <span class="it">sell the product.</span></p>
+        <div class="ctas"><a class="cta" href="#d3">View work →</a><button class="cta ghost" type="button" id="tsr">Showreel · 56s</button><a class="cta ghost" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Price list (VI)</a></div>
       </div>
-      <div class="reel">
-        <div class="vid v16">
-          <video id="reel" src="showreel.mp4" poster="showreel.jpg" preload="metadata" playsinline></video>
-          <button class="play" id="playReel" aria-label="Play showreel with sound"><i></i>Watch showreel · 56s</button>
-        </div>
-        <div class="edl" id="edl">
-          <div class="hd"><span>Showreel_2026.prproj · 1920×1080 · 25p</span><b id="edlTc">00:00:00:00</b></div>
-          <div class="body">
-            <div class="heads"><div class="ru"></div><div>V2</div><div>V1</div><div>A1</div><div>A2</div></div>
-            <div class="lanes"><div class="ln ru" id="edlRu"></div><div class="ln v2" id="edlV2"></div><div class="ln v1" id="edlV1"></div><div class="ln a1" id="edlA1"></div><div class="ln a2" id="edlA2"></div><div class="ph" id="edlPh"></div></div>
-          </div>
-        </div>
-        <div class="tc"><span>Click a clip to jump there</span><span>Press → for more</span></div>
-      </div>
+      <div class="reel"><div class="vid v16">
+          <video id="reel" src="teaser.mp4" poster="teaser.jpg" preload="metadata" playsinline></video>
+          <button class="play" id="playReel" aria-label="Play trailer with sound"><i></i>Trailer 2026 · 40s</button>
+      </div></div>
     </div>
-    <div class="strip">
-      <div class="marq fmt" aria-hidden="true"><div class="run"><ul><li>Performance ads</li><li>hook</li><li>TikTok</li><li>product demo</li><li>AI video</li><li>vlog</li><li>Web drama</li><li>music video</li><li>Brand film</li><li>Localization</li></ul></div></div>
-      <div class="lbl"><span class="cap">Worked with</span>
-        <div class="marq brand slow"><div class="run"><ul><li>Journey Official</li><li>Alogic</li><li>Crossian</li><li>SVM Group</li><li>Comedian Quang Thang</li><li>Viec Tu Te (VTV)</li><li>Green SM</li><li>Kim Ngan 9Life</li><li>Bong Bang Banh Mi</li><li>Ares Fitness</li></ul></div></div></div>
-    </div>
+    <nav class="menu" aria-label="Contents">
+      <a class="mc" href="#d3"><img src="ic-3d.png" alt="" width="400" height="400"><span class="no2">02</span><b>3D animation</b><span class="d">Blender stories, animals, 2D</span></a>
+      <a class="mc" href="#films"><img src="ic-phim.png" alt="" width="400" height="400"><span class="no2">03</span><b>Film &amp; MV</b><span class="d">Web drama, trailers, long-form</span></a>
+      <a class="mc" href="#ads"><img src="ic-ads.png" alt="" width="400" height="400"><span class="no2">04</span><b>Ads &amp; AI</b><span class="d">Product, AI for the US market</span></a>
+      <a class="mc" href="#tiktok"><img src="ic-tiktok.png" alt="" width="400" height="400"><span class="no2">05</span><b>TikTok</b><span class="d">6 channels, 300K+ followers</span></a>
+      <a class="mc" href="#skills"><img src="ic-dv.png" alt="" width="400" height="400"><span class="no2">06</span><b>Services</b><span class="d">How we work, experience</span></a>
+      <a class="mc" href="#contact"><img src="ic-lh.png" alt="" width="400" height="400"><span class="no2">07</span><b>Contact</b><span class="d">Phone, email, CV</span></a>
+    </nav>
   </div>
 </section>
 
-<!-- 02 PERFORMANCE ADS: Journey / Crossian / AI Lab -->
-<section class="slide" id="ads" data-name="Performance Ads">
+<section class="slide" id="d3" data-name="3D animation">
   <div class="wrap">
-    <div class="sechead"><div class="sec"><span class="no">02</span><span class="st"><b>Performance Ads</b><span class="cap">Journey · Crossian · AI Lab</span></span></div></div>
-   <div class="pane" id="journey" data-tab="Journey Official">
+    <div class="sechead"><div class="sec"><span class="no">02</span><span class="st"><b>3D animation</b><span class="cap">Blender · Three.js · 2D</span></span></div></div>
+   <div class="pane" id="story" data-tab="3D stories">
+    <div class="head">
+      <h2>3D stories built in Blender</h2>
+      <div class="aside"><b>5 stories</b>over a minute each · 60fps</div>
+      <p>Characters, sets, lighting, narration and sound.</p>
+    </div>
+    <div class="fan n5">
+      <figure><div class="vid v9"><video data-loop src="d-truong.mp4" poster="d-truong.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">School in the clouds<span class="it">up in the sky</span></span><div class="chips"><span class="chip">Set design</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-nut.mp4" poster="d-nut.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">The seabed plug<span class="it">don’t pull!</span></span><div class="chips"><span class="chip">Character rig</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-tau.mp4" poster="d-tau.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">The vanishing train<span class="it">a snowy tale</span></span><div class="chips"><span class="chip">Blender 3D</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-den.mp4" poster="d-den.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Laughter light bulb<span class="it">night street</span></span><div class="chips"><span class="chip">Night lighting</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-bin.mp4" poster="d-bin.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Three-metre Bin<span class="it">lies make him grow</span></span><div class="chips"><span class="chip">Storytelling</span></div></figcaption></figure>
+    </div>
+   </div>
+   <div class="pane" id="animals" data-tab="3D animals" hidden>
+    <div class="head">
+      <h2>Strange but true animal facts</h2>
+      <div class="aside"><b>Three.js</b>YouTube Shorts</div>
+      <p>Code-built 3D animals, funny narration, sourced facts.</p>
+    </div>
+    <div class="fan n5">
+      <figure><div class="vid v9"><video data-loop src="d-huou.mp4" poster="d-huou.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Giraffe<span class="it">a tiring neck</span></span><div class="chips"><span class="chip">3D model</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-canhcut.mp4" poster="d-canhcut.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Penguin<span class="it">egg-sitting dad</span></span><div class="chips"><span class="chip">Fur &amp; feathers</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-ong.mp4" poster="d-ong.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Three farewells<span class="it">bees, wolves, magpies</span></span><div class="chips"><span class="chip">3D animation</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-ech.mp4" poster="d-ech.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Self-defence<span class="it">the hairy frog</span></span><div class="chips"><span class="chip">Creature</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-cua.mp4" poster="d-cua.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Boxer crab<span class="it">anemone gloves</span></span><div class="chips"><span class="chip">Toon outline</span></div></figcaption></figure>
+    </div>
+   </div>
+   <div class="pane" id="anim2d" data-tab="2D &amp; papercraft" hidden>
+    <div class="head">
+      <h2>2D, papercraft, AI ghost stories</h2>
+      <div class="aside"><b>Many styles</b>one-person production</div>
+      <p>From goofy comedy to creepy.</p>
+    </div>
+    <div class="fan n4">
+      <figure><div class="vid v9"><video data-loop src="d-thi.mp4" poster="d-thi.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Driving test<span class="it">2D comedy</span></span><div class="chips"><span class="chip">2D animation</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-giay.mp4" poster="d-giay.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Night village<span class="it">papercraft</span></span><div class="chips"><span class="chip">Papercraft</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="d-suat.mp4" poster="d-suat.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">The third show<span class="it">shadow puppets</span></span><div class="chips"><span class="chip">Mixed style</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="n-ck-1.mp4" poster="n-ck-1.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">AI animation<span class="it">episode 1</span></span><div class="chips"><span class="chip">Storyboard</span></div></figcaption></figure>
+    </div>
+   </div>
+  </div>
+</section>
+
+<section class="slide" id="films" data-name="Film &amp; MV">
+  <div class="wrap">
+    <div class="sechead"><div class="sec"><span class="no">03</span><span class="st"><b>Film &amp; MV</b><span class="cap">Web drama · MV · Long-form</span></span></div></div>
+   <div class="solo" id="film">
+    <div class="head">
+      <h2>Stories in widescreen</h2>
+      <div class="aside"><b>SVM Group · Quang Thắng · Crossian</b>2019 – 2026</div>
+      <p>Web drama production, MV, trailer and long-form editing.</p>
+    </div>
+    <div class="wall">
+      <figure><div class="vid v16"><video data-loop src="f-mv.mp4" poster="f-mv.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Đại Gia Cái Bang<span class="it">parody MV</span></span><div class="chips"><span class="chip">Music-sync edit</span></div></figcaption></figure>
+      <figure><div class="vid v16"><video data-loop src="f-drama1.mp4" poster="f-drama1.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Web drama<span class="it">SVM Group</span></span><div class="chips"><span class="chip">Production</span></div></figcaption></figure>
+      <figure><div class="vid v16"><video data-loop src="c-mv.mp4" poster="c-mv.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">MV Crossian<span class="it">4K brand film</span></span><div class="chips"><span class="chip">Cinematography</span></div></figcaption></figure>
+      <figure><div class="vid v16"><video data-loop src="f-trailer.mp4" poster="f-trailer.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Đại Gia Cái Bang<span class="it">official trailer</span></span><div class="chips"><span class="chip">Trailer edit</span></div></figcaption></figure>
+      <figure><div class="vid v16"><video data-loop src="n-rb-1.mp4" poster="n-rb-1.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Roblox TTS Story<span class="it">32-min YouTube</span></span><div class="chips"><span class="chip">Long-form edit</span></div></figcaption></figure>
+      <figure><div class="vid v16"><video data-loop src="l-hn.mp4" poster="l-hn.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Career guidance<span class="it">interview</span></span><div class="chips"><span class="chip">Motion graphics</span></div></figcaption></figure>
+    </div>
+   </div>
+  </div>
+</section>
+
+<section class="slide" id="ads" data-name="Ads &amp; AI">
+  <div class="wrap">
+    <div class="sechead"><div class="sec"><span class="no">04</span><span class="st"><b>Ads &amp; AI</b><span class="cap">Product · US market</span></span></div></div>
+   <div class="pane" id="journey" data-tab="Product">
     <div class="head">
       <h2>Tech ads for Journey Official</h2>
-      <div class="aside"><b>107K followers</b>video top 6.5M view</div>
-      <p>Hooks, product demos and ASMR for Journey and Alogic. Organic team lead · 2023 – 2025.</p>
+      <div class="aside"><b>106K followers</b>top video 6.5M views</div>
+      <p>Hooks, demos, ASMR for Journey and Alogic. Organic team lead, 2023 – 2025.</p>
     </div>
-    <div class="row r4 phones">
-      <figure><div class="vid v9"><video data-loop src="j-axie.mp4" poster="j-axie.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">AXIE<span class="it">hook</span></span><div class="chips"><span class="chip">Hook editing</span></div></figcaption></figure>
+    <div class="fan n4">
+      <figure><div class="vid v9"><video data-loop src="j-reevus.mp4" poster="j-reevus.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">REEVUS<span class="it">product demo</span></span><div class="chips"><span class="chip">Hook editing</span></div></figcaption></figure>
       <figure><div class="vid v9"><video data-loop src="j-nova.mp4" poster="j-nova.jpg" muted loop playsinline preload="none"></video></div>
         <figcaption><span class="t">NOVA<span class="it">hook</span></span><div class="chips"><span class="chip">Color grading</span></div></figcaption></figure>
       <figure><div class="vid v9"><video data-loop src="j-trio.mp4" poster="j-trio.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">TRIO<span class="it">product demo</span></span><div class="chips"><span class="chip">Product cinematography</span></div></figcaption></figure>
+        <figcaption><span class="t">TRIO<span class="it">product demo</span></span><div class="chips"><span class="chip">Product shots</span></div></figcaption></figure>
       <figure><div class="vid v9"><video data-loop src="j-loc8.mp4" poster="j-loc8.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">LOC8 Motion<span class="it">demo</span></span><div class="chips"><span class="chip">Pacing &amp; text</span></div></figcaption></figure>
+        <figcaption><span class="t">LOC8<span class="it">ASMR</span></span><div class="chips"><span class="chip">Sound design</span></div></figcaption></figure>
     </div>
    </div>
-   <div class="pane" id="crossian" data-tab="Crossian · AI ads" hidden>
-    <div class="head">
-      <h2>AI video ads at Crossian</h2>
-      <div class="aside"><b>Editor</b>2025 – 2026</div>
-      <p>AI-made performance ads, a 4K brand film and the year-end event film.</p>
-    </div>
-    <div class="row r3 phones">
-      <figure><div class="vid v9"><video data-loop src="c-holdme.mp4" poster="c-holdme.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">HoldmeMark<span class="it">AI ad</span></span><div class="chips"><span class="chip">AI video</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="c-inspouch.mp4" poster="c-inspouch.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Inspouch<span class="it">AI ad</span></span><div class="chips"><span class="chip">Motion text</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="c-owen.mp4" poster="c-owen.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">OwenAxis<span class="it">AI ad</span></span><div class="chips"><span class="chip">Performance editing</span></div></figcaption></figure>
-    </div>
-    <div class="row r2" style="max-width:1000px">
-      <figure><div class="vid v16"><video data-loop src="c-mv.mp4" poster="c-mv.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">MV Crossian<span class="it">4K brand film</span></span><div class="chips"><span class="chip">Cinematography</span></div></figcaption></figure>
-      <figure><div class="vid v16"><video data-loop src="c-banana.mp4" poster="c-banana.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Banana Land<span class="it">year-end event film</span></span><div class="chips"><span class="chip">2D graphics</span></div></figcaption></figure>
-    </div>
-   </div>
-   <div class="pane" id="ailab" data-tab="AI Lab · Gemini Veo" hidden>
-    <div class="head">
-      <h2>AI video: from prompt to final cut</h2>
-      <div class="aside"><b>Prompt → Veo → post-production</b>Oct 2026</div>
-      <p>Shots from Veo, finished like real footage: AI glitches cut, grade, type, music, SFX.</p>
-    </div>
-    <div class="ailab">
-      <figure>
-        <div class="vid v16"><video data-loop src="ai-intro.mp4" poster="ai-intro.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Behind the timeline<span class="it">intro showreel 2026</span></span>
-          <div class="chips"><span class="chip">Prompt design</span></div>
-          <p class="prompt">"Slow dolly-in on an editor's desk at night… 35mm film look."</p></figcaption>
-      </figure>
-      <div class="pair">
-        <figure><div class="vid v9"><video data-loop src="ai-raw.mp4" poster="ai-raw.jpg" muted loop playsinline preload="none"></video><span class="tag">Raw AI</span></div>
-          <figcaption><span class="t">Wireless charging stand<span class="it">raw Veo</span></span><div class="chips"><span class="chip">10s · 1 prompt</span></div></figcaption></figure>
-        <figure><div class="vid v9"><video data-loop id="aiEdit" src="ai-edit.mp4" poster="ai-edit.jpg" muted loop playsinline preload="none"></video><span class="tag on">Edited</span>
-          <button class="snd" data-target="aiEdit" aria-pressed="false">Sound on</button></div>
-          <figcaption><span class="t">Concept ad<span class="it">8s, post-produced</span></span><div class="chips"><span class="chip">AI glitch cut</span></div></figcaption></figure>
-      </div>
-    </div>
-   </div>
-  </div>
-</section>
-
-<!-- 03 TIKTOK -->
-<section class="slide" id="tiktok" data-name="TikTok channels">
-  <div class="wrap">
-    <div class="head">
-      <div class="sec"><span class="no">03</span><span class="st"><b>TikTok channels</b><span class="cap">F&amp;B · Lifestyle · Brand · 2025 – 2026</span></span></div>
-      <h2>6 TikTok channels: concept, shoot, edit</h2>
-      <div class="aside"><b>200K+ followers</b>figures from each profile</div>
-    </div>
-    <div class="chans">
-      <article class="chan"><div class="vid v9"><video data-loop src="t-bongbang.mp4" poster="t-bongbang.jpg" muted loop playsinline preload="none"></video></div>
-        <div><div class="cap cat">F&amp;B</div><h3>Bánh mì Bống Bang</h3><span class="it h">@banhmi.bongngbang75</span>
-          <dl><dt>Followers</dt><dd>19.3K</dd><dt>Likes</dt><dd>426.9K</dd><dt>Video top</dt><dd class="top">3.3M view</dd></dl>
-          <div class="chips"><span class="chip">Concept &amp; script</span></div></div></article>
-      <article class="chan"><div class="vid v9"><video data-loop src="t-bongcha.mp4" poster="t-bongcha.jpg" muted loop playsinline preload="none"></video></div>
-        <div><div class="cap cat">F&amp;B</div><h3>BôngCha</h3><span class="it h">@bongcha75</span>
-          <dl><dt>Followers</dt><dd>4,966</dd><dt>Likes</dt><dd>72K</dd><dt>Video top</dt><dd class="top">470.3K view</dd></dl>
-          <div class="chips"><span class="chip">Product styling</span></div></div></article>
-      <article class="chan"><div class="vid v9"><video data-loop src="t-kimngan.mp4" poster="t-kimngan.jpg" muted loop playsinline preload="none"></video></div>
-        <div><div class="cap cat">Lifestyle</div><h3>Kim Ngân 9Life</h3><span class="it h">@kimngan.9life</span>
-          <dl><dt>Followers</dt><dd>55.8K</dd><dt>Likes</dt><dd>1.1M</dd><dt>Video top</dt><dd class="top">2.6M view</dd></dl>
-          <div class="chips"><span class="chip">Storytelling</span></div></div></article>
-      <article class="chan"><div class="vid v9"><video data-loop src="t-hadon.mp4" poster="t-hadon.jpg" muted loop playsinline preload="none"></video></div>
-        <div><div class="cap cat">F&amp;B</div><h3>Hà Đôn</h3><span class="it h">@hadon.fnb</span>
-          <dl><dt>Followers</dt><dd>3,948</dd><dt>Likes</dt><dd>132.2K</dd><dt>Video top</dt><dd class="top">2.8M view</dd></dl>
-          <div class="chips"><span class="chip">Subtitle design</span></div></div></article>
-      <article class="chan"><div class="vid v9"><video data-loop src="t-greensm.mp4" poster="t-greensm.jpg" muted loop playsinline preload="none"></video></div>
-        <div><div class="cap cat">Brand</div><h3>Green SM Platform</h3><span class="it h">@greensm.platform</span>
-          <dl><dt>Followers</dt><dd>17.8K</dd><dt>Likes</dt><dd>131.1K</dd><dt>Video top</dt><dd class="top">14.2M view</dd></dl>
-          <div class="chips"><span class="chip">Talking-head edit</span></div></div></article>
-      <article class="chan"><div class="vid v9"><video data-loop src="t-journey.mp4" poster="t-journey.jpg" muted loop playsinline preload="none"></video></div>
-        <div><div class="cap cat">Brand</div><h3>Journey</h3><span class="it h">@thejrnyofficial</span>
-          <dl><dt>Followers</dt><dd>107K</dd><dt>Likes</dt><dd>1.1M</dd><dt>Video top</dt><dd class="top">6.5M view</dd></dl>
-          <div class="chips"><span class="chip">Product demo</span></div></div></article>
-    </div>
-  </div>
-</section>
-
-
-
-<!-- 04 DỰ ÁN 2026 -->
-<section class="slide" id="p2026" data-name="2026 projects">
-  <div class="wrap">
-    <div class="sechead"><div class="sec"><span class="no">04</span><span class="st"><b>2026 projects</b><span class="cap">TikTok Brand · AI Ads · AI Content · Lifestyle · Roblox</span></span></div></div>
-   <div class="pane" id="brand" data-tab="TikTok Brand">
-    <div class="head">
-      <h2>Sales TikToks for brands</h2>
-      <div class="aside"><b>Taki Mobile · Anta Aura</b>4K vertical · Nov 2026</div>
-      <p>Real presenters to camera, product b-roll, punchy captions.</p>
-    </div>
-    <div class="row r4 phones">
-      <figure><div class="vid v9"><video data-loop src="n-tk-1.mp4" poster="n-tk-1.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">3 used-phone traps<span class="it">Taki Mobile</span></span><div class="chips"><span class="chip">Hook editing</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-tk-4.mp4" poster="n-tk-4.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Phone check ep. 2<span class="it">Taki Mobile</span></span><div class="chips"><span class="chip">Screen b-roll</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-aa-hook.mp4" poster="n-aa-hook.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Skit hook<span class="it">Anta Aura</span></span><div class="chips"><span class="chip">Hook editing</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-aa-vj.mp4" poster="n-aa-vj.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Presenter intro<span class="it">Anta Aura</span></span><div class="chips"><span class="chip">Dialogue cut</span></div></figcaption></figure>
-      </div>
-   </div>
-   <div class="pane" id="aiads" data-tab="AI Ads" hidden>
+   <div class="pane" id="aiads" data-tab="AI ads" hidden>
     <div class="head">
       <h2>AI Ads for the US Market</h2>
-      <div class="aside"><b>7 AI-UGC · 1 drama</b>English · Nov 2026</div>
-      <p>AI characters, cloned voices, word-synced captions.</p>
+      <div class="aside"><b>AI characters, voices, sets</b>English · 2025 – 2026</div>
+      <p>From script and prompt to final cut.</p>
     </div>
-    <div class="row r4 phones">
+    <div class="fan n5">
+      <figure><div class="vid v9"><video data-loop src="c-inspouch.mp4" poster="c-inspouch.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Inspouch<span class="it">AI ad</span></span><div class="chips"><span class="chip">Motion text</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="a-holdme.mp4" poster="a-holdme.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">HoldmeMark<span class="it">product close-up</span></span><div class="chips"><span class="chip">AI product shot</span></div></figcaption></figure>
+      <figure><div class="vid v9"><video data-loop src="a-roamy.mp4" poster="a-roamy.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">RoamyCurve<span class="it">friends over 60</span></span><div class="chips"><span class="chip">AI-UGC</span></div></figcaption></figure>
       <figure><div class="vid v9"><video data-loop src="n-ai-ugc1.mp4" poster="n-ai-ugc1.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">The skeptic<span class="it">product reaction</span></span><div class="chips"><span class="chip">AI-UGC</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-ai-ugc4.mp4" poster="n-ai-ugc4.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">The grandmother<span class="it">storytelling</span></span><div class="chips"><span class="chip">Voice clone</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-ai-ugc6.mp4" poster="n-ai-ugc6.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">The screenshot<span class="it">explaining how it works</span></span><div class="chips"><span class="chip">Word-sync captions</span></div></figcaption></figure>
+        <figcaption><span class="t">Sceptical avatar<span class="it">reaction</span></span><div class="chips"><span class="chip">Voice clone</span></div></figcaption></figure>
       <figure><div class="vid v9"><video data-loop src="n-ai-drama.mp4" poster="n-ai-drama.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Family drama<span class="it">45s short film</span></span><div class="chips"><span class="chip">AI drama</span></div></figcaption></figure>
-      </div>
-   </div>
-   <div class="pane" id="aicontent" data-tab="AI Content" hidden>
-    <div class="head">
-      <h2>AI animation &amp; AI models</h2>
-      <div class="aside"><b>11 animated episodes · 40+ fashion videos</b>YouTube · TikTok Shop</div>
-      <p>AI art, Veo shots, code-driven motion, cloned narration.</p>
-    </div>
-    <div class="row r4 phones">
-      <figure><div class="vid v9"><video data-loop src="n-ck-1.mp4" poster="n-ck-1.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">AI animation<span class="it">episode 1</span></span><div class="chips"><span class="chip">Storyboard</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-ck-11.mp4" poster="n-ck-11.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">AI animation<span class="it">TikTok cut</span></span><div class="chips"><span class="chip">Vertical recut</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-fa-kaki.mp4" poster="n-fa-kaki.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Khaki jacket<span class="it">transformation</span></span><div class="chips"><span class="chip">AI model (Veo)</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-fa-hoguom.mp4" poster="n-fa-hoguom.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Cropped jacket<span class="it">Hoan Kiem Lake</span></span><div class="chips"><span class="chip">AI location</span></div></figcaption></figure>
-      </div>
-   </div>
-   <div class="pane" id="lifestyle" data-tab="Lifestyle · Beauty" hidden>
-    <div class="head">
-      <h2>Lifestyle 50+ &amp; beauty localization</h2>
-      <div class="aside"><b>25+ videos</b>Oct – Nov 2026 · TikTok</div>
-      <p>Beat-cut vlogs and transformations. AI Vietnamese dubbing, rebuilt captions.</p>
-    </div>
-    <div class="row r4 phones">
-      <figure><div class="vid v9"><video data-loop src="n-u50-vlog3.mp4" poster="n-u50-vlog3.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Morning vlog<span class="it">cooking</span></span><div class="chips"><span class="chip">Beat-sync edit</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-u50-bh7.mp4" poster="n-u50-bh7.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Transformation<span class="it">before / after</span></span><div class="chips"><span class="chip">Transition FX</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-mp-25s.mp4" poster="n-mp-25s.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Review 25s<span class="it">Vietnamese AI voice</span></span><div class="chips"><span class="chip">AI voice VI</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="n-mp-c53.mp4" poster="n-mp-c53.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Review 53s<span class="it">old text removed</span></span><div class="chips"><span class="chip">Text removal</span></div></figcaption></figure>
-      </div>
-   </div>
-   <div class="pane" id="roblox" data-tab="Roblox TTS Story" hidden>
-    <div class="head">
-      <h2>Roblox TTS Story · 32-minute YouTube video</h2>
-      <div class="aside"><b>Premiere Pro</b>layered project</div>
-      <p>Built from the script and per-character voices: motion from notes, editable dialogue text, SFX and music.</p>
-    </div>
-    <div class="row r2">
-      <figure><div class="vid v16"><video data-loop src="n-rb-1.mp4" poster="n-rb-1.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Locker room<span class="it">opening scene</span></span><div class="chips"><span class="chip">Long-form edit</span></div></figcaption></figure>
-      <figure><div class="vid v16"><video data-loop src="n-rb-2.mp4" poster="n-rb-2.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Bedroom<span class="it">character dialogue</span></span><div class="chips"><span class="chip">Premiere layered</span></div></figcaption></figure>
-      </div>
-   </div>
-  </div>
-</section>
-<!--/p2026-->
-
-<!-- 05 PHIM, MV & FREELANCE -->
-<section class="slide" id="films" data-name="Film, MV &amp; Freelance" data-short="Film &amp; Freelance">
-  <div class="wrap">
-    <div class="sechead"><div class="sec"><span class="no">05</span><span class="st"><b>Film, MV &amp; Freelance</b><span class="cap">SVM Group · Quang Thắng · Agency</span></span></div></div>
-   <div class="pane" id="film" data-tab="Film &amp; MV">
-    <div class="head">
-      <h2>Web drama for SVM Group, parody MV with comedian Quang Thắng</h2>
-      <div class="aside"><b>SVM Group</b>2022 – 2023</div>
-      <p>Channel host and film production at SVM Group. Worked with comedian Quang Thắng and the TV show “Việc Tử Tế”.</p>
-    </div>
-    <div class="film">
-      <figure><div class="vid v16"><video data-loop src="f-drama1.mp4" poster="f-drama1.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Web drama<span class="it">SVM Group · ep. 908</span></span><div class="chips"><span class="chip">Production</span></div></figcaption></figure>
-      <figure><div class="vid v16"><video data-loop src="f-drama2.mp4" poster="f-drama2.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Web drama<span class="it">SVM Group · ep. 904</span></span><div class="chips"><span class="chip">Edit</span></div></figcaption></figure>
-      <figure><div class="vid v16"><video data-loop src="f-mv.mp4" poster="f-mv.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Đại Gia Cái Bang<span class="it">parody MV</span></span><div class="chips"><span class="chip">Music-sync edit</span></div></figcaption></figure>
-      <figure><div class="vid v16"><video data-loop src="f-trailer.mp4" poster="f-trailer.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Đại Gia Cái Bang<span class="it">official trailer</span></span><div class="chips"><span class="chip">Trailer edit</span></div></figcaption></figure>
-    </div>
-   </div>
-   <div class="pane" id="freelance" data-tab="Freelance · Agency" hidden>
-    <div class="head">
-      <h2>Outside projects: agencies and brands</h2>
-      <p>TikTok channels, shooting and editing for gyms, real estate, events and insurance.</p>
-    </div>
-    <div class="row r3 phones">
-      <figure><div class="vid v9"><video data-loop src="x-ares.mp4" poster="x-ares.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Ares Fitness<span class="it">brand</span></span><div class="chips"><span class="chip">Brand edit</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="x-realestate.mp4" poster="x-realestate.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Real estate<span class="it">launch film</span></span><div class="chips"><span class="chip">2D animation</span></div></figcaption></figure>
-      <figure><div class="vid v9"><video data-loop src="x-event.mp4" poster="x-event.jpg" muted loop playsinline preload="none"></video></div>
-        <figcaption><span class="t">Event<span class="it">highlight</span></span><div class="chips"><span class="chip">Event highlight</span></div></figcaption></figure>
+        <figcaption><span class="t">Family drama<span class="it">45s</span></span><div class="chips"><span class="chip">AI drama</span></div></figcaption></figure>
     </div>
    </div>
   </div>
 </section>
-<!--/films-->
 
-<section class="slide exp" id="experience" data-name="Experience">
+<section class="slide" id="tiktok" data-name="TikTok">
   <div class="wrap">
+    <div class="sechead"><div class="sec"><span class="no">05</span><span class="st"><b>TikTok</b><span class="cap">Channels · Brand · Lifestyle</span></span></div></div>
+   <div class="pane" id="channels" data-tab="6 channels">
     <div class="head">
-      <div class="sec"><span class="no">06</span><span class="st"><b>Experience &amp; numbers</b><span class="cap">Experience · By the numbers</span></span></div>
-      <h2>Six years behind the camera and the timeline</h2>
+      <h2>6 TikTok channels: ideas, shooting, editing</h2>
+      <div class="aside"><b>300K+ followers</b>figures from channel pages</div>
+      
     </div>
-    <ul class="tl">
-      <li><span class="y">2019</span><b>Media Staff</b><span>Ads, training and entertainment video. Worked with Quang Thắng and “Việc Tử Tế”.</span></li>
-      <li><span class="y">2020</span><b>Entertainment fanpage</b><span>Built the page, ran ads, wrote content.</span></li>
-      <li><span class="y">2022</span><b>SVM Group</b><span>Channel host, film production.</span></li>
-      <li><span class="y">2023</span><b>Journey · Alogic</b><span>Tech ads for international markets. Organic team lead.</span></li>
-      <li><span class="y">2025</span><b>Crossian</b><span>Editor video ads, video AI.</span></li>
-      <li><span class="y">2026</span><b>Freelance</b><span>Lifestyle vlogs, AI fashion, beauty localization, Roblox. Agency work.</span></li>
-    </ul>
-    <div class="stats">
-      <div class="stat"><div class="n" data-to="6" data-dec="0" data-suf="">6<em>+</em></div><span class="it">years</span><p>Making video since 2019</p></div>
-      <div class="stat"><div class="n" data-to="200" data-dec="0" data-suf="K">200K<em>+</em></div><span class="it">followers</span><p>Across 6 TikTok channels</p></div>
-      <div class="stat"><div class="n" data-to="90" data-dec="0" data-suf="M">90M<em>+</em></div><span class="it">views</span><p>From the top videos</p></div>
-      <div class="stat"><div class="n" data-to="2.9" data-dec="1" data-suf="M">2.9M<em>+</em></div><span class="it">likes</span><p>Total on TikTok</p></div>
+    <div class="chans">
+      <article class="chan"><div class="vid v9" data-tt="@thejrnyofficial" data-cap="LOC8 MOTION Key Organizer" data-n="72.5K,593,24.7K,18.8K" data-ava="ava-thejrnyofficial.jpg"><video data-loop src="k-journey.mp4" poster="k-journey.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="ci2"><h3>Journey</h3><span class="h2">Brand</span>
+          <dl><dt>Followers</dt><dd>106K</dd><dt>Likes</dt><dd>1.2M</dd><dt>Video top</dt><dd class="top">6.5M view</dd></dl></div></article>
+      <article class="chan"><div class="vid v9" data-tt="@kimngan.9life" data-cap="#kimngan9life #bôngcha" data-n="11K,634,3573,651" data-ava="ava-kimngan.jpg"><video data-loop src="k-kimngan.mp4" poster="k-kimngan.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="ci2"><h3>Kim Ngân 9Life</h3><span class="h2">Lifestyle</span>
+          <dl><dt>Followers</dt><dd>86.5K</dd><dt>Likes</dt><dd>1.3M</dd><dt>Video top</dt><dd class="top">2.6M view</dd></dl></div></article>
+      <article class="chan"><div class="vid v9" data-tt="@bongcha.hn" data-cap="#bôngcha #hanoi" data-n="" data-ava="ava-bongcha.jpg"><video data-loop src="k-bongcha.mp4" poster="k-bongcha.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="ci2"><h3>BôngCha</h3><span class="h2">F&amp;B</span>
+          <dl><dt>Followers</dt><dd>78.6K</dd><dt>Likes</dt><dd>367.3K</dd><dt>Video top</dt><dd class="top">1.1M view</dd></dl></div></article>
+      <article class="chan"><div class="vid v9" data-tt="@greensm.platform" data-cap="#XanhSMPlatform" data-n="5792,183,569,12" data-ava="ava-greensm.jpg"><video data-loop src="k-greensm.mp4" poster="k-greensm.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="ci2"><h3>Green SM Platform</h3><span class="h2">Brand</span>
+          <dl><dt>Followers</dt><dd>31.4K</dd><dt>Likes</dt><dd>226.6K</dd><dt>Video top</dt><dd class="top">14.2M view</dd></dl></div></article>
+      <article class="chan"><div class="vid v9" data-tt="@banhmi.bongngbang75" data-cap="#banhmi #hanoi" data-n=""><video data-loop src="k-bongbang.mp4" poster="k-bongbang.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="ci2"><h3>Bánh mì Bống Bang</h3><span class="h2">F&amp;B</span>
+          <dl><dt>Followers</dt><dd>19.3K</dd><dt>Likes</dt><dd>426.9K</dd><dt>Video top</dt><dd class="top">3.3M view</dd></dl></div></article>
+      <article class="chan"><div class="vid v9" data-tt="@hadon.fnb" data-cap="#hadon #s26moxuyendem" data-n="4900,65,283,280" data-ava="ava-hadon.jpg"><video data-loop src="k-hadon.mp4" poster="k-hadon.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="ci2"><h3>Hà Đôn</h3><span class="h2">F&amp;B</span>
+          <dl><dt>Followers</dt><dd>7,020</dd><dt>Likes</dt><dd>225K</dd><dt>Video top</dt><dd class="top">2.9M view</dd></dl></div></article>
     </div>
-    <p class="note">Figures from each channel’s TikTok profile, October 2026.</p>
+   </div>
+   <div class="pane" id="brand" data-tab="Brand &amp; Lifestyle" hidden>
+    <div class="head">
+      <h2>TikTok for brands and creators</h2>
+      <div class="aside"><b>Taki · Anta Aura · U50</b>2026</div>
+      <p>Real people on camera, beat-cut transformations, localization.</p>
+    </div>
+    <div class="fan n5">
+      <figure><div class="vid v9" data-tt="Taki Mobile" data-n=""><video data-loop src="n-tk-1.mp4" poster="n-tk-1.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">3 used-phone traps<span class="it">Taki Mobile</span></span><div class="chips"><span class="chip">Hook editing</span></div></figcaption></figure>
+      <figure><div class="vid v9" data-tt="Anta Aura" data-n=""><video data-loop src="n-aa-vj.mp4" poster="n-aa-vj.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Presenter intro<span class="it">Anta Aura</span></span><div class="chips"><span class="chip">Dialogue cut</span></div></figcaption></figure>
+      <figure><div class="vid v9" data-tt="U50" data-n=""><video data-loop src="u-bh.mp4" poster="u-bh.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">50+ transformation<span class="it">gym</span></span><div class="chips"><span class="chip">Beat-sync edit</span></div></figcaption></figure>
+      <figure><div class="vid v9" data-tt="Azelaic Acid 12%" data-n=""><video data-loop src="n-mp-v1.mp4" poster="n-mp-v1.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Skin review<span class="it">AI Vietnamese voice</span></span><div class="chips"><span class="chip">Localization</span></div></figcaption></figure>
+      <figure><div class="vid v9" data-tt="@nguoidepvilua1204" data-n=""><video data-loop src="n-fa-kaki.mp4" poster="n-fa-kaki.jpg" muted loop playsinline preload="none"></video></div>
+        <figcaption><span class="t">Khaki jacket<span class="it">AI model</span></span><div class="chips"><span class="chip">AI model</span></div></figcaption></figure>
+    </div>
+   </div>
   </div>
 </section>
 
-<!-- 07 KỸ NĂNG -->
-<section class="slide" id="skills" data-name="Skills &amp; Services" data-short="Skills · Services">
+<section class="slide" id="skills" data-name="Services &amp; Experience" data-short="Services">
   <div class="wrap">
-    <div class="sechead"><div class="sec"><span class="no">07</span><span class="st"><b>Skills &amp; Services</b><span class="cap">Skills · Services</span></span></div></div>
+    <div class="sechead"><div class="sec"><span class="no">06</span><span class="st"><b>Services &amp; Experience</b><span class="cap">Premiere · After Effects · CapCut · Blender</span></span></div></div>
    <div class="pane" id="services" data-tab="Services">
     <div class="head"><h2>Four ways to work together</h2>
       <div class="aside"><a class="cta" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Price list (VI) →</a></div></div>
-    <div class="svc">
-      <details open><summary><span class="k">Per project</span><h3>Video ad production</h3><span class="pl"></span></summary>
-        <div class="dd"><ul><li>Hooks, demos, ASMR, UGC · 9:16 and 16:9</li><li>Hook variants for testing</li><li>Grade, type, music, SFX included</li></ul><a class="cta" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Get a quote</a></div></details>
-      <details><summary><span class="k">Monthly</span><h3>Monthly editing package</h3><span class="pl"></span></summary>
-        <div class="dd"><ul><li>A fixed number of videos per month</li><li>One editing style for the channel</li><li>Revision rounds per video</li></ul><a class="cta" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Get a quote</a></div></details>
-      <details><summary><span class="k">Long-term</span><h3>TikTok channel growth</h3><span class="pl"></span></summary>
-        <div class="dd"><ul><li>Weekly concepts and scripts</li><li>Shoot, edit, post, track numbers</li><li>6 channels built, 200K+ followers</li></ul><a class="cta" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Get a quote</a></div></details>
-      <details><summary><span class="k">AI</span><h3>AI video &amp; localization</h3><span class="pl"></span></summary>
-        <div class="dd"><ul><li>AI models and scenes in Veo</li><li>Localization: text removal, AI voice, lip sync</li><li>Post-production that removes AI glitches</li></ul><a class="cta" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Get a quote</a></div></details>
+    <div class="svs">
+      <a class="sv" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener"><img src="ic-ads.png" alt="" width="400" height="400" loading="lazy"><span class="k">Per project</span><h3>Ad production</h3><ul><li>Hook, demo, ASMR, UGC</li><li>9:16 and 16:9</li></ul></a>
+      <a class="sv" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener"><img src="ic-3d.png" alt="" width="400" height="400" loading="lazy"><span class="k">Per video</span><h3>3D &amp; 2D animation</h3><ul><li>Custom characters and sets</li><li>Script, voice, sound</li></ul></a>
+      <a class="sv" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener"><img src="ic-phim.png" alt="" width="400" height="400" loading="lazy"><span class="k">Per video</span><h3>AI video, localization</h3><ul><li>AI models and footage</li><li>Vietnamese voice, lip sync</li></ul></a>
+      <a class="sv" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener"><img src="ic-tiktok.png" alt="" width="400" height="400" loading="lazy"><span class="k">Long term</span><h3>TikTok channel</h3><ul><li>Ideas, shooting, editing, posting</li><li>6 channels built</li></ul></a>
     </div>
    </div>
-   <div class="pane" id="skillset" data-tab="Skills &amp; tools" hidden>
-    <div class="head"><h2>What I bring to a video project</h2></div>
-    <div class="skills">
-      <ul class="sk">
-        <li><b>Concept &amp; script</b><span>Concepts, hooks, scripts for ads and TikTok</span></li>
-        <li><b>Shooting</b><span>Camera, smartphone, product shooting</span></li>
-        <li><b>Editing</b><span>Pacing, hooks, subtitles, cut to music</span></li>
-        <li><b>Color grading</b><span>Products, film, music video</span></li>
-        <li><b>2D animation</b><span>Motion text, graphics, title</span></li>
-        <li><b>Sound design</b><span>SFX, music, mix</span></li>
-        <li><b>AI video</b><span>Video ads made with AI</span></li>
-      </ul>
-      <div class="tools">
-        <div><div class="cap" style="margin-bottom:10px">Software</div>
-          <div class="list"><span>Premiere Pro</span><span>After Effects</span><span>CapCut</span><span>Photoshop</span></div></div>
-        <div><div class="cap" style="margin-bottom:10px">Languages</div><div class="list"><span>English (conversational) · Vietnamese (native)</span></div></div>
-        <div class="edu"><span class="cap">Education</span><b>Bac Ha International University</b><span>B.Eng. Electronics &amp; Communications · 2014 – 2018</span></div>
-      </div>
+   <div class="pane exp" id="experience" data-tab="Experience" hidden>
+    <div class="head"><h2>Making videos since 2019</h2></div>
+    <ul class="tl">
+      <li><span class="y">2019</span><b>Media Staff</b><span>Ads, entertainment. Quang Thắng, Việc Tử Tế.</span></li>
+      <li><span class="y">2020</span><b>Fanpage</b><span>Page building, ads.</span></li>
+      <li><span class="y">2022</span><b>SVM Group</b><span>Channel lead, web drama.</span></li>
+      <li><span class="y">2023</span><b>Journey · Alogic</b><span>Organic team lead.</span></li>
+      <li><span class="y">2025</span><b>Crossian</b><span>Ads editor, AI video.</span></li>
+      <li><span class="y">2026</span><b>Freelance</b><span>3D animation, AI ads, TikTok.</span></li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><div class="n" data-to="6" data-dec="0" data-suf="">6<em>+</em></div><span class="it">years</span><p>Making video since 2019</p></div>
+      <div class="stat"><div class="n" data-to="300" data-dec="0" data-suf="K">300K<em>+</em></div><span class="it">followers</span><p>Across 6 TikTok channels</p></div>
+      <div class="stat"><div class="n" data-to="90" data-dec="0" data-suf="M">90M<em>+</em></div><span class="it">views</span><p>From the top videos</p></div>
+      <div class="stat"><div class="n" data-to="3.7" data-dec="1" data-suf="M">3.7M<em>+</em></div><span class="it">likes</span><p>Total on TikTok</p></div>
     </div>
    </div>
   </div>
 </section>
 
-<!-- 08 LIÊN HỆ -->
 <section class="slide" id="contact" data-name="Contact">
   <div class="wrap">
     <div class="contact">
       <div class="l">
         <figure class="portrait big"><img src="tuan.jpg" alt="Portrait of Nguyen Duy Viet Tuan" width="640" height="800" loading="lazy"></figure>
-        <div class="sec"><span class="no">08</span><span class="st"><b>Contact</b><span class="cap">Contact</span></span></div>
+        <div class="sec"><span class="no">07</span><span class="st"><b>Contact</b><span class="cap">Contact</span></span></div>
         <h2 class="ask">Need videos that sell, or someone to <span class="it">run the channel?</span></h2>
         <div class="who2" style="font-weight:800;font-size:clamp(18px,1.8vw,24px);margin-top:6px">Nguyễn Duy Việt Tuấn <span class="it" style="font-size:1.2em">— video producer &amp; editor</span></div>
         
@@ -873,13 +920,13 @@ figure:hover .vid{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(0
 <footer class="bar">
   <button class="nav" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16"><path d="M10 2 4 8l6 6"/></svg></button>
   <nav class="tlbar" id="tlbar" aria-label="Sections"></nav>
-  <div style="display:flex;align-items:center;gap:12px"><span class="count" id="count">Page 01 / 08</span>
+  <div style="display:flex;align-items:center;gap:12px"><span class="count" id="count">Trang 01 / 07</span>
   <button class="nav" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16"><path d="M6 2l6 6-6 6"/></svg></button></div>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Watch video">
   <div class="in">
-    <video id="lbv" controls playsinline></video>
+    <div class="lbw"><video id="lbv" controls playsinline></video><div class="lbr" id="lbr" aria-hidden="true" hidden></div></div>
     <div class="cap2"><span id="lbt"></span><button class="x" id="lbx" type="button">Close</button></div>
   </div>
 </dialog>
@@ -977,17 +1024,34 @@ figure:hover .vid{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(0
   const prev=()=>{ if(tab>0) go(cur,tab-1); else if(cur>0) go(cur-1,Math.max(0,panes[cur-1].length-1)); };
   document.getElementById('prev').addEventListener('click',prev);
   document.getElementById('next').addEventListener('click',next);
+  // khung TikTok: dựng lớp giao diện từ data-tt / data-cap / data-n (tim, bình luận, lưu, chia sẻ; trống = chỉ hiện biểu tượng)
+  const TI={like:'<path d="M12 21.2C5.5 16.4 2 13 2 8.7 2 5.6 4.4 3.3 7.3 3.3c1.9 0 3.6 1 4.7 2.6 1.1-1.6 2.8-2.6 4.7-2.6C19.6 3.3 22 5.6 22 8.7c0 4.300-3.500 7.700-10 12.500z"/>',
+    cmt:'<path fill-rule="evenodd" d="M12 2.500C6.200 2.500 1.800 6.200 1.800 11c0 2.900 1.700 5.400 4.300 6.900v3.300c0 .5.6.8 1 .5l3.300-2.300c.5.1 1.100.1 1.600.1 5.800 0 10.200-3.700 10.200-8.500S17.800 2.500 12 2.500zM7.400 12.500a1.500 1.500 0 110-3 1.500 1.500 0 010 3zm4.600 0a1.500 1.500 0 110-3 1.500 1.500 0 010 3zm4.600 0a1.500 1.500 0 110-3 1.500 1.500 0 010 3z"/>',
+    save:'<path d="M5 3.800C5 2.800 5.800 2 6.800 2h10.400c1 0 1.800.8 1.800 1.800v17c0 .8-.9 1.300-1.600.8L12 17.800l-5.400 3.800c-.7.5-1.600 0-1.600-.8z"/>',
+    share:'<path d="M13.200 3.600c0-.8.9-1.200 1.500-.7l8 7.200c.5.4.5 1.200 0 1.600l-8 7.200c-.6.5-1.500.1-1.500-.7v-3.700c-5 0-8.600 1.300-11 4.700-.4.5-1.200.2-1.100-.4.800-6.200 4.800-10.600 12.100-11.400z"/>'};
+  const icons=n=>['like','cmt','save','share'].map((k,i)=>'<span class="ic '+k+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+TI[k]+'</svg>'+(n[i]?'<span>'+n[i]+'</span>':'')+'</span>').join('');
+  document.querySelectorAll('.vid[data-tt]').forEach(b=>{
+    const d=b.dataset, fig=b.closest('figure,.chan'), t=fig&&fig.querySelector('figcaption .t');
+    const o=document.createElement('div'); o.className='tto'; o.setAttribute('aria-hidden','true');
+    o.innerHTML='<div class="hd"><span>Following</span><span>For You</span></div><div class="rail"><span class="av"></span>'+icons((d.n||'').split(','))+'<span class="disc"></span></div><div class="tx"><b></b><span></span></div><div class="pg"></div>';
+    const av=o.querySelector('.av'); if(d.ava) av.style.backgroundImage='url('+d.ava+')'; else av.textContent=d.tt.replace('@','').charAt(0).toUpperCase();
+    o.querySelector('.tx b').textContent=d.tt; o.querySelector('.tx span').textContent=d.cap||(t?[...t.childNodes].map(x=>x.textContent).join(' · '):'');
+    b.classList.add('tt'); b.appendChild(o);
+  });
   // bấm vào video: mở bản lớn có tiếng (file cùng tên thêm -hd), không có thì mở chính clip đó
   const lb=document.getElementById('lb'), lbv=document.getElementById('lbv'), lbt=document.getElementById('lbt');
   const openLb=box=>{
     const v=box.querySelector('video'), small=v.getAttribute('src'), fig=box.closest('figure,.chan');
     const t=fig&&fig.querySelector('figcaption .t, h3');
     lbt.innerHTML=t?t.innerHTML:'';
+    const lbr=document.getElementById('lbr'); lbr.hidden=!box.dataset.tt; lbr.innerHTML=box.dataset.tt?icons((box.dataset.n||'').split(',')):'';
     lbv.onerror=()=>{ lbv.onerror=null; lbv.src=small; lbv.loop=true; lbv.play().catch(()=>{}); };
     lbv.loop=false; lbv.poster=v.getAttribute('poster')||''; lbv.src=small.replace(/\.mp4$/,'-hd.mp4'); lbv.muted=false;
     document.querySelectorAll('.slide video').forEach(x=>x.pause());
     lb.showModal(); const p=lbv.play(); if(p&&p.catch)p.catch(()=>{});
   };
+  document.getElementById('tsr').addEventListener('click',()=>{ document.getElementById('lbr').hidden=true; lbt.textContent='Showreel 2026'; lbv.onerror=null; lbv.loop=false; lbv.poster='showreel.jpg'; lbv.src='showreel.mp4'; lbv.muted=false;
+    document.querySelectorAll('.slide video').forEach(x=>x.pause()); lb.showModal(); const p=lbv.play(); if(p&&p.catch)p.catch(()=>{}); });
   const closeLb=()=>{ if(lb.open) lb.close(); };
   lb.addEventListener('close',()=>{ lbv.pause(); lbv.removeAttribute('src'); lbv.load(); go(cur,tab); });
   lb.addEventListener('click',e=>{ if(e.target===lb||e.target.classList.contains('in')) closeLb(); });
@@ -1091,6 +1155,15 @@ figure:hover .vid{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(0
     ld.addEventListener('click',end); document.getElementById('skipLead').addEventListener('click',end);
     document.addEventListener('keydown',end,{once:true});
   })();
+  // dàn màn hình cong + nghiêng theo con trỏ
+  document.querySelectorAll('.fan').forEach(f=>{ const n=f.children.length; [...f.children].forEach((g,i)=>{ const o=i-(n-1)/2, v=g.querySelector('.vid'); v.style.setProperty('--o',o); v.style.setProperty('--z',-Math.abs(o)*4); }); });
+  document.querySelectorAll('.wall .vid').forEach((v,i)=>v.style.setProperty('--o',i%3-1));
+  document.querySelectorAll('.menu .mc').forEach((v,i)=>v.style.setProperty('--k',i));
+  if(!RM&&matchMedia('(hover:hover)').matches) document.querySelectorAll('.mc,.sv,.fan .vid,.wall .vid,.hero .reel .vid').forEach(el=>{
+    el.addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(); el.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*16).toFixed(2)+'deg'); el.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*12).toFixed(2)+'deg'); });
+    el.addEventListener('pointerleave',()=>{ el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+  });
+
 })();
 </script>
 
