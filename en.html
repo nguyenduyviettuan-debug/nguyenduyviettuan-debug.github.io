@@ -637,16 +637,6 @@ figcaption .t .it{display:block;margin:0}
   <div class="now" aria-live="polite"><span id="nowNum">01</span><span id="nowName">Home</span><span id="nowSub" class="sub"></span></div>
   <div class="cap"><span class="capx">Portfolio 2019 — 2026</span><span class="tc-live"><span class="rec"></span><span id="tc">00:00:00:00</span></span><a class="lang" href="https://nguyenduyviettuan-debug.github.io/" target="_blank" rel="noopener" lang="vi">VI</a><a class="cta" href="https://nguyenduyviettuan-debug.github.io/bao-gia.html" target="_blank" rel="noopener">Get a quote</a></div>
 </header>
-<div class="leader" id="leader" aria-hidden="true">
-  <div class="dial">
-    <svg viewBox="0 0 100 100"><circle class="sweep" id="sweep" cx="50" cy="50" r="23"/>
-      <circle class="ring" cx="50" cy="50" r="46"/><circle class="ring" cx="50" cy="50" r="38"/>
-      <line class="cross" x1="-6" y1="50" x2="106" y2="50"/><line class="cross" x1="50" y1="-6" x2="50" y2="106"/></svg>
-    <div class="num"><span id="leadNum">3</span></div>
-  </div>
-  <div class="lab">Nguyễn Duy Việt Tuấn · <b>Portfolio</b></div>
-  <button class="skip" id="skipLead" type="button">Skip</button>
-</div>
 <main class="stage" id="stage">
 <div class="track" id="track">
 
@@ -1138,22 +1128,6 @@ figcaption .t .it{display:block;margin:0}
     const upd=()=>{ D=reel.duration||D; const p=Math.min(1,reel.currentTime/D); ph.style.left=(p*100)+'%'; out.textContent=tc(reel.currentTime); };
     const loop=()=>{ upd(); if(!reel.paused) requestAnimationFrame(loop); };
     reel.addEventListener('play',()=>requestAnimationFrame(loop)); reel.addEventListener('seeked',upd); reel.addEventListener('loadedmetadata',upd);
-  })();
-  // intro film leader 3-2-1 (mỗi phiên xem một lần, bấm để bỏ qua)
-  (function(){
-    const ld=document.getElementById('leader'); if(!ld) return;
-    let seen=false; try{ seen=sessionStorage.getItem('leaderSeen')==='1'; }catch(e){}
-    const replay=()=>{ slides[cur].classList.remove('in'); go(cur,tab); };
-    let timer=null, done=false;
-    const end=()=>{ if(done) return; done=true; clearTimeout(timer); ld.classList.add('off'); try{ sessionStorage.setItem('leaderSeen','1'); }catch(e){} setTimeout(replay,120); };
-    if(seen||RM){ ld.classList.add('off'); ld.hidden=true; return; }
-    const sw=document.getElementById('sweep'), num=document.getElementById('leadNum');
-    let n=3;
-    const tick=()=>{ if(done) return; if(n===0){ end(); return; }
-      num.textContent=n; sw.classList.remove('go'); void sw.getBoundingClientRect(); sw.classList.add('go'); n--; timer=setTimeout(tick,800); };
-    tick();
-    ld.addEventListener('click',end); document.getElementById('skipLead').addEventListener('click',end);
-    document.addEventListener('keydown',end,{once:true});
   })();
   // dàn màn hình cong + nghiêng theo con trỏ
   document.querySelectorAll('.fan').forEach(f=>{ const n=f.children.length; [...f.children].forEach((g,i)=>{ const o=i-(n-1)/2, v=g.querySelector('.vid'); v.style.setProperty('--o',o); v.style.setProperty('--z',-Math.abs(o)*4); }); });
