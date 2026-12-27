@@ -135,7 +135,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes goi_{from{translate:0 1px}to{translate:0 -3px}}.man:not(.hien) #vao::before,.nhe #vao::before{animation:none}
 #nha{display:inline-flex;align-items:center;gap:8px;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}#dau>#nha{font:600 15px/40px "Be Vietnam Pro",sans-serif;height:40px;padding:0 15px 0 12px;border-radius:20px;background:#21407f;color:var(--goldhi)}#nha svg{width:19px;height:19px}#nha:hover{background:#2d539f}
 #dau:not(.dau0) #nha{visibility:visible;opacity:1;transition:opacity .25s}#dau.dau0 #nha{position:absolute}
-#dau #loa{width:40px;height:44px;display:grid;place-items:center;margin-left:auto;color:var(--goldhi)}#loa svg{width:23px;height:23px}#loa .tat_,#loa[aria-pressed=false] .mo_{display:none}#loa[aria-pressed=false] .tat_{display:block}#loa[aria-pressed=false]{opacity:.65}#dau #ngu{margin-left:-14px}
+#dau #loa{width:40px;height:44px;display:grid;place-items:center;order:-1;color:var(--goldhi)}#hieu{order:-2}#loa svg{width:23px;height:23px}#loa .tat_,#loa[aria-pressed=false] .mo_{display:none}#loa[aria-pressed=false] .tat_{display:block}#loa[aria-pressed=false]{opacity:.65}
 dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;color:var(--goldhi)}dialog::backdrop{background:#01030aeb}
 dialog video{display:block;max-width:92vw;max-height:78dvh;border-radius:8px;background:#000}dialog[open]{animation:mo .4s var(--ease)}@keyframes mo{from{opacity:0;transform:scale(.92)}}
 dialog div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 2px 0;font-weight:600}dialog button{background:var(--goldhi);color:var(--muc);padding:11px 18px;border-radius:6px;font-weight:700}
@@ -274,7 +274,7 @@ function chonN(i){iN=(i+HT.length)%HT.length;dau_('#ht',iN);chieuM(HT[iN][5],HT[
 function chayNam(){clearInterval(tNam);if(calm)return chonN(HT.length-1);tNam=setInterval(()=>{if(iN>=HT.length-1||Math.round(p)!==N+2)return clearInterval(tNam);chonN(iN+1)},620)}
 function doi(c,b){if(dang)return;if(c>=1&&c<=N)buoc(c-1,b);else if(c===N+1)chonD(iD+b);else if(c===N+2){clearInterval(tNam);chonN(iN+b)}}
 const day0=()=>14+62+$('#menu').offsetHeight+8;
-const nong=n=>{if(!dang&&n>=1&&n<=N&&n!==Math.round(p))am(G[n-1])};let nhe=false,demC=0,demT=0;
+const nong=n=>{if(!dang&&n>=1&&n<=N&&n!==Math.round(p))am(G[n-1]);if(ctx&&coA&&!dang&&n!==khuA)layA(n)};let nhe=false,demC=0,demT=0;
 for(let k=0;k<L;k++){const b=document.createElement('button');b.onpointerenter=b.onpointerdown=b.onfocus=()=>nong(k+1);b.innerHTML=`<i><img src="media/${k<N?(k?G[k].p[0][0]:'d-canhcut'):SAU[k-N][2]}.jpg" alt=""></i><span><b></b><small></small></span>`;b.onclick=()=>di(k+1);$('#menu').append(b)}
 /* thẻ tên: con lắc có dây; chạm vào thì cầm lên sát mặt, thả ra thì rơi về và đung đưa */
 const the=$('#the'),dayS=$('#day'),$toi2=$('#toi2'),A={x:0,y:0,vx:0,vy:0,z:.4,vz:0,a:0,va:0,nx:0,ny:0,cam:false,ghim:false,dx:0,dy:0,t:0};
@@ -453,7 +453,7 @@ function moA(){if(ctx||!coA)return;const C=window.AudioContext||window.webkitAud
  nutTho.then(b=>b&&ctx.decodeAudioData(b)).then(b=>bNut=b).catch(()=>{});nhacKhu(dang?dich:Math.round(p))}
 function layA(k){/* giữ tối đa 2 bài trong bộ nhớ */if(!khoA.has(k)){khoA.set(k,taiA(k+'.mp3').then(b=>ctx.decodeAudioData(b)).catch(()=>{khoA.delete(k);return null}));for(const x of khoA.keys())if(khoA.size>2&&x!==k&&x!==khuA)khoA.delete(x)}return khoA.get(k)}
 async function nhacKhu(k){if(!ctx||!coA||k===khuA)return;khuA=k;const cu=dangA;dangA=null;if(cu){const t=ctx.currentTime;cu.g.gain.cancelScheduledValues(t);cu.g.gain.setTargetAtTime(0,t,.28);cu.n.stop(t+1.8)}
- const b=await layA(k);if(!b||khuA!==k||!coA)return;const n=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime;n.buffer=b;n.loop=true;n.loopStart=.1;n.loopEnd=.1+DAI[k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+1.1);n.connect(g).connect(gNhac);n.start(t,.1);dangA={n,g}}
+ const b=await layA(k);if(khuA!==k||!coA)return;if(!b){setTimeout(()=>{if(khuA===k&&coA){khuA=-1;nhacKhu(k)}},2500);return}setTimeout(()=>{if(khuA===k&&coA&&k<L)layA(k+1)},2000);const n=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime;n.buffer=b;n.loop=true;n.loopStart=.1;n.loopEnd=.1+DAI[k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+1.1);n.connect(g).connect(gNhac);n.start(t,.1);dangA={n,g}}
 let cuoiA={};function keu(x,to=1){if(!ctx||!bNut||!coA)return;const t=ctx.currentTime;if(t-(cuoiA[x]||-1)<.07)return;cuoiA[x]=t;const n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=bNut;g.gain.value=to;n.playbackRate.value=.97+Math.random()*.06;n.connect(g).connect(gNut);n.start(t,NUT[x][0],NUT[x][1])}
 const haA=v=>{if(ctx)gNhac.gain.setTargetAtTime(v,ctx.currentTime,.18)};
 function loa(b){coA=b;try{localStorage.setItem('nhac',b?'bat':'tat')}catch{}$('#loa').setAttribute('aria-pressed',b);if(b){if(!ctx)moA();else{ctx.resume();khuA=-1;nhacKhu(dang?dich:Math.round(p))}setTimeout(()=>keu('gat'),60)}else if(ctx){if(dangA){dangA.g.gain.setTargetAtTime(0,ctx.currentTime,.12);dangA.n.stop(ctx.currentTime+.8);dangA=null}khuA=-1}}
